@@ -9,6 +9,8 @@
  * teak          #80654D  secondary text accents and links on light grounds
  * brass         #B69A68  drawing lines only (fails text contrast on light grounds)
  * laterite      #3A2F27  deep footer ground
+ * ink           #161614  near-black brand ground (matches the studio's printed material)
+ * gold          #C9A96E  accent on dark grounds only
  * white         #FFFFFF
  */
 @theme {
@@ -20,6 +22,8 @@
   --color-teak-dark: #6a5240;
   --color-brass: #b69a68;
   --color-laterite: #3a2f27;
+  --color-ink: #161614;
+  --color-gold: #c9a96e;
   --color-white: #ffffff;
 
   --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
@@ -102,6 +106,48 @@
   }
   .prose-studio a:hover { color: var(--color-charcoal); }
 
+  /* Long-form articles (guides). */
+  .prose-article { max-width: 42rem; color: var(--color-graphite); }
+  .prose-article > * + * { margin-top: 1.1em; }
+  .prose-article h2 {
+    margin-top: 2.4em;
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
+    color: var(--color-charcoal);
+  }
+  .prose-article h3 { margin-top: 1.8em; font-size: var(--text-h4); color: var(--color-charcoal); }
+  .prose-article strong { color: var(--color-charcoal); font-weight: 600; }
+  .prose-article ul, .prose-article ol { padding-left: 1.25rem; display: grid; gap: 0.45em; }
+  .prose-article ul { list-style: none; padding-left: 0; }
+  .prose-article ul > li { position: relative; padding-left: 1.5rem; }
+  .prose-article ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 0.8rem;
+    height: 1px;
+    background: var(--color-brass);
+  }
+  .prose-article ol { list-style: decimal; }
+  .prose-article ol > li::marker { color: var(--color-teak-dark); font-weight: 600; }
+  .prose-article ul.contains-task-list > li { padding-left: 0; }
+  .prose-article ul.contains-task-list > li::before { display: none; }
+  .prose-article input[type='checkbox'] {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.6rem;
+    border: 1px solid var(--color-teak);
+    vertical-align: -0.12em;
+  }
+  .prose-article a {
+    color: var(--color-teak-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-article a:hover { color: var(--color-charcoal); }
+
   .lede {
     font-family: var(--font-serif);
     font-size: clamp(1.5rem, 1.15rem + 1vw, 2.05rem);
@@ -152,6 +198,35 @@
     transition: width 0.35s ease;
   }
   .text-link:hover::after { width: 3.75rem; }
+
+  /* Small spaced capitals above a heading, as on the studio's printed material. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-teak-dark);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: var(--color-brass);
+  }
+  .on-dark .eyebrow { color: var(--color-gold); }
+
+  .btn-gold {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .btn-gold:hover { background: var(--color-plaster); border-color: var(--color-plaster); color: var(--color-ink); }
+  .on-dark .btn-gold { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-ink); }
+  .on-dark .btn-gold:hover { background: var(--color-plaster); border-color: var(--color-plaster); }
+  .btn svg { flex-shrink: 0; }
 
   .skip-link {
     position: absolute;

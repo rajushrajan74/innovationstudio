@@ -1,0 +1,30 @@
+---
+import { getGuides, readingMinutes } from '@/utils/guides';
+
+const guides = (await getGuides()).slice(0, 3);
+---
+
+{guides.length > 0 && (
+  <section class="bg-plaster-deep" aria-labelledby="guides-heading">
+    <div class="container-site py-section">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">Guides</p>
+          <h2 id="guides-heading" class="mt-5 text-h2 max-w-[16ch]">Before you build: useful reading</h2>
+        </div>
+        <a href="/guides/" class="text-link">All guides</a>
+      </div>
+      <ul class="mt-14 grid gap-px bg-charcoal/12 md:grid-cols-3">
+        {guides.map((g) => (
+          <li class="bg-plaster-deep">
+            <a href={`/guides/${g.id}/`} class="group flex h-full flex-col p-8">
+              <h3 class="font-serif text-[1.6rem] leading-[1.15] group-hover:text-teak-dark">{g.data.title}</h3>
+              <p class="mt-4 text-graphite text-[0.97rem]">{g.data.summary}</p>
+              <span class="mt-auto pt-6 text-sm text-graphite">{readingMinutes(g.body)} min read</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

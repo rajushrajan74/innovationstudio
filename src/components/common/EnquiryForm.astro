@@ -1,0 +1,128 @@
+---
+/**
+ * Enquiry form that opens WhatsApp with the details pre-filled.
+ * Nothing is sent to or stored on this website.
+ */
+import { getCollection } from 'astro:content';
+import { business, telHref } from '@/data/business';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Where the form sits, reported with the conversion (e.g. "home", "contact"). */
+  where: string;
+  tone?: 'light' | 'dark';
+  /** Pre-select a service by its title. */
+  service?: string;
+}
+const { where, tone = 'light', service: preset } = Astro.props;
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const id = `enquiry-${where}`;
+---
+
+<form
+  class:list={['enquiry grid gap-5', tone === 'dark' && 'enquiry-dark']}
+  data-enquiry
+  data-wa-number={business.whatsapp.number}
+  data-where={where}
+  aria-describedby={`${id}-note`}
+>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="grid gap-2 text-sm">
+      <span class="enquiry-label">Your name</span>
+      <input type="text" name="name" autocomplete="name" placeholder="e.g. Arun Kumar" class="enquiry-input" />
+    </label>
+    <label class="grid gap-2 text-sm">
+      <span class="enquiry-label">Plot / project location</span>
+      <input type="text" name="location" placeholder="e.g. Edappally, Kochi" class="enquiry-input" />
+    </label>
+  </div>
+
+  <label class="grid gap-2 text-sm">
+    <span class="enquiry-label">What do you need?</span>
+    <select name="service" class="enquiry-input">
+      <option value="">Select a service (optional)</option>
+      {services.map((s) => (
+        <option value={s.data.shortTitle} selected={preset === s.data.shortTitle}>{s.data.shortTitle}</option>
+      ))}
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+  </label>
+
+  <label class="grid gap-2 text-sm">
+    <span class="enquiry-label">About the project</span>
+    <textarea
+      name="message"
+      rows="3"
+      placeholder="Plot size, number of bedrooms, budget, timeline… whatever you know so far."
+      class="enquiry-input"
+    ></textarea>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-4 pt-1">
+    <button type="submit" class:list={['btn', tone === 'dark' ? 'btn-gold' : 'btn-solid']}>
+      <Icon name="whatsapp" size={18} />
+      Send on WhatsApp
+    </button>
+    <a href={telHref} class="btn btn-line" data-cta={`${where}-form`}>
+      <Icon name="phone" size={16} />
+      Or call {business.phone.display}
+    </a>
+  </div>
+  <p id={`${id}-note`} class="enquiry-note text-sm">
+    Opens WhatsApp with your message ready to send. Nothing is stored on this website.
+  </p>
+</form>
+
+<style>
+  .enquiry-label { font-weight: 500; color: var(--color-charcoal); }
+  .enquiry-note { color: var(--color-graphite); }
+  .enquiry-input {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    background: var(--color-white);
+    border: 1px solid rgb(32 33 31 / 0.22);
+    color: var(--color-charcoal);
+    font-size: 0.97rem;
+    transition: border-color 0.2s;
+  }
+  .enquiry-input:focus { outline: none; border-color: var(--color-teak-dark); box-shadow: 0 0 0 1px var(--color-teak-dark); }
+
+  .enquiry-dark .enquiry-label { color: var(--color-plaster); }
+  .enquiry-dark .enquiry-note { color: rgb(244 242 236 / 0.7); }
+  .enquiry-dark .enquiry-input {
+    background: rgb(244 242 236 / 0.06);
+    border-color: rgb(244 242 236 / 0.25);
+    color: var(--color-plaster);
+  }
+  .enquiry-dark .enquiry-input::placeholder { color: rgb(244 242 236 / 0.45); }
+  .enquiry-dark .enquiry-input:focus { border-color: var(--color-gold); box-shadow: 0 0 0 1px var(--color-gold); }
+  .enquiry-dark select.enquiry-input option { color: var(--color-charcoal); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-enquiry]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const number = form.dataset.waNumber ?? '';
+      const data = new FormData(form);
+      const field = (k: string) => String(data.get(k) ?? '').trim();
+      const name = field('name');
+      const location = field('location');
+      const service = field('service');
+      const message = field('message');
+
+      const lines = ['Hello Innovations Architectural Studio,'];
+      if (name) lines.push(`Name: ${name}`);
+      if (location) lines.push(`Location: ${location}`);
+      if (service) lines.push(`Service: ${service}`);
+      lines.push(message ? `Message: ${message}` : 'I would like to discuss a building design project.');
+
+      document.dispatchEvent(new CustomEvent('enquiry:sent', { detail: { where: form.dataset.where } }));
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}`;
+      // window.open with 'noopener' always returns null, so open plainly and drop the opener.
+      const opened = window.open(url, '_blank');
+      if (opened) opened.opener = null;
+      else window.location.href = url;
+    });
+  });
+</script>

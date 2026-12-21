@@ -1,4 +1,4 @@
-import { business } from '@/data/business';
+import { business, socialLinks } from '@/data/business';
 
 /** Absolute URL for a path, or undefined while the production domain is unset. */
 export function absoluteUrl(path: string, site: URL | undefined): string | undefined {
@@ -26,15 +26,83 @@ export function organizationSchema(site: URL | undefined) {
       ...(address.streetAddress && { streetAddress: address.streetAddress }),
       ...(address.postalCode && { postalCode: address.postalCode }),
     },
-    areaServed: business.areaServed.map((name) => ({ '@type': 'Place', name })),
+    areaServed: areaServed(),
     ...(business.mapsUrl && { hasMap: business.mapsUrl }),
+    ...(site && {
+      logo: absoluteUrl('/favicon.svg', site),
+      image: absoluteUrl('/og-default.png', site),
+    }),
+    ...(socialLinks.length > 0 && { sameAs: socialLinks.map((s) => s.url) }),
+    ...(business.openingHours.length > 0 && {
+      openingHoursSpecification: business.openingHours.map((h) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: h.days,
+        opens: h.opens,
+        closes: h.closes,
+      })),
+    }),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: business.phone.e164,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      // Add 'ml' once Malayalam support is confirmed.
+      availableLanguage: ['en'],
+    },
     knowsAbout: [
       'Architectural design',
+      'House design',
       'Building planning',
+      'K-SMART building permit drawings',
+      'Building estimates for home loans',
       'Interior design',
       '3D architectural visualisation',
       'Kerala architecture',
     ],
+  };
+}
+
+function areaServed() {
+  return business.areaServed.map((name) =>
+    name === 'Kerala'
+      ? { '@type': 'State', name: 'Kerala' }
+      : { '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Kerala' } },
+  );
+}
+
+export type Faq = { q: string; a: string };
+
+export function faqSchema(faqs: Faq[]) {
+  if (faqs.length === 0) return undefined;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+export function articleSchema(
+  a: { title: string; description: string; path: string; published: Date; updated?: Date; image?: string },
+  site: URL | undefined,
+) {
+  const url = absoluteUrl(a.path, site);
+  const home = absoluteUrl('/', site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    datePublished: a.published.toISOString().slice(0, 10),
+    dateModified: (a.updated ?? a.published).toISOString().slice(0, 10),
+    inLanguage: 'en-IN',
+    ...(url && { url, mainEntityOfPage: url }),
+    ...(a.image && site && { image: absoluteUrl(a.image, site) }),
+    author: home ? { '@id': `${home}#organization` } : { '@type': 'Organization', name: business.name },
+    publisher: home ? { '@id': `${home}#organization` } : { '@type': 'Organization', name: business.name },
   };
 }
 
@@ -67,7 +135,7 @@ export function serviceSchema(
     provider: home
       ? { '@id': `${home}#organization` }
       : { '@type': 'ProfessionalService', name: business.name },
-    areaServed: business.areaServed.map((n) => ({ '@type': 'Place', name: n })),
+    areaServed: areaServed(),
   };
 }
 

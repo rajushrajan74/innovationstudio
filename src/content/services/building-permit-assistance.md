@@ -2,8 +2,9 @@
 title: K-SMART building permit assistance
 shortTitle: Permit assistance
 order: 2
-seoTitle: K-SMART Building Permit Drawing Assistance in Kerala
-description: Help preparing building plans and supporting documents for K-SMART building permit applications to local bodies in Kerala. Independent studio, not a government service.
+icon: permit
+seoTitle: K-SMART Building Permit Drawings in Kochi and Kerala
+description: Help preparing building plans and documents for K-SMART building permit applications in Kochi and across Kerala. Independent studio, not a government service.
 summary: Help preparing the drawings and documents your building permit application needs.
 notice: Innovations Architectural Studio is an independent design studio. It is not part of, or endorsed by, the Government of Kerala, the Local Self-Government Department or the Information Kerala Mission. Permit decisions are made only by the local body, and approval cannot be guaranteed.
 benefits:

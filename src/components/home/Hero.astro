@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import HouseDrawing from './HouseDrawing.astro';
 import DimensionRule from '../common/DimensionRule.astro';
+import Icon from '../common/Icon.astro';
+import { business, telHref, whatsappHref } from '@/data/business';
 
 interface Props {
   image?: ImageMetadata;
@@ -12,9 +14,12 @@ interface Props {
 }
 const { image, imageAlt = '', imageCaption } = Astro.props;
 
-const headline = ['Thoughtful design', 'for the way', 'you live.'];
+// The H1 carries what the studio does and where, for search and for visitors.
+const eyebrow = 'Architecture · Permit · Estimate · Interior';
+const headline = ['House design', '& building plans', `in ${business.primaryArea}, Kerala`];
 const support =
-  'Architectural design, building planning and interiors for homes and commercial buildings, from our studio in Kerala.';
+  'Thoughtful design for the way you live. One studio for your house plan, K-SMART permit drawings, bank loan estimate, 3D elevation and interiors, for homes and commercial buildings across Kerala.';
+const areas = business.areaServed.filter((a) => a !== 'Kerala').join(' · ');
 ---
 
 {image ? (
@@ -31,32 +36,46 @@ const support =
     />
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="container-site relative z-10 flex flex-col justify-end min-h-svh pb-14 md:pb-20 pt-36">
-      <h1 id="hero-heading" class="hero-title text-[clamp(2.8rem,1.5rem+3.8vw,5.2rem)]">
+      <p class="eyebrow hero-rest">{eyebrow}</p>
+      <h1 id="hero-heading" class="hero-title mt-6 text-[clamp(2.7rem,1.4rem+3.9vw,5.4rem)]">
         {headline.map((line, i) => <span class="hero-line" style={`--i:${i}`}>{line}</span>)}
       </h1>
       <div class="hero-rest mt-8 flex flex-col gap-8">
-        <p class="max-w-md text-plaster/90">{support}</p>
-        <div class="flex flex-wrap gap-4">
-          <a href="/projects/" class="btn btn-solid">Explore our projects</a>
-          <a href="/contact/" class="btn btn-line">Start your project</a>
+        <p class="max-w-lg text-plaster/90">{support}</p>
+        <div class="flex flex-wrap gap-3">
+          <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-gold" data-cta="hero">
+            <Icon name="whatsapp" size={18} /> WhatsApp us
+          </a>
+          <a href={telHref} class="btn btn-line" data-cta="hero">
+            <Icon name="phone" size={16} /> Call {business.phone.display}
+          </a>
+          <a href="/projects/" class="btn btn-line hidden sm:inline-flex">See our projects</a>
         </div>
       </div>
-      {imageCaption && <p class="mt-10 text-sm text-plaster/70 font-serif italic">{imageCaption}</p>}
+      <div class="hero-rest mt-12 pt-6 border-t border-plaster/20 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-sm text-plaster/75">
+        <p class="flex items-center gap-2"><Icon name="pin" size={16} class="text-gold" /> Serving {areas} and across Kerala</p>
+        {imageCaption && <p class="font-serif italic">{imageCaption}</p>}
+      </div>
     </div>
   </section>
 ) : (
   <section class="relative overflow-hidden" aria-labelledby="hero-heading">
     <div class="container-site pt-10 md:pt-16 pb-16 md:pb-24 min-h-[calc(100svh-5.5rem)] flex flex-col">
-      <h1 id="hero-heading" class="hero-title text-display">
+      <p class="eyebrow hero-rest">{eyebrow}</p>
+      <h1 id="hero-heading" class="hero-title mt-6 text-h1">
         {headline.map((line, i) => <span class="hero-line" style={`--i:${i}`}>{line}</span>)}
       </h1>
 
       <div class="mt-auto pt-14 grid gap-12 md:grid-cols-12 items-end">
         <div class="hero-rest md:col-span-4 md:pb-6">
           <p class="text-graphite max-w-sm">{support}</p>
-          <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a href="/projects/" class="btn btn-solid">Explore our projects</a>
-            <a href="/contact/" class="text-link">Start your project</a>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-solid" data-cta="hero">
+              <Icon name="whatsapp" size={18} /> WhatsApp us
+            </a>
+            <a href={telHref} class="btn btn-line" data-cta="hero">
+              <Icon name="phone" size={16} /> Call {business.phone.display}
+            </a>
           </div>
         </div>
         <div class="md:col-span-7 md:col-start-6 md:-mt-40 lg:-mt-64">
@@ -64,7 +83,7 @@ const support =
         </div>
       </div>
 
-      <DimensionRule label="Kerala" class="hero-rule mt-14" />
+      <DimensionRule label={`${business.primaryArea} · Kerala`} class="hero-rule mt-14" />
     </div>
   </section>
 )}

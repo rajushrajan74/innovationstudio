@@ -2,8 +2,9 @@
 title: Renovation and remodelling
 shortTitle: Renovation
 order: 6
-seoTitle: Home Renovation and Remodelling Design in Kerala
-description: Design for renovating, extending and remodelling existing homes and buildings across Kerala, from new layouts to updated façades and interiors.
+icon: renovate
+seoTitle: Home Renovation and Remodelling Design in Kochi, Kerala
+description: Design for renovating, extending and remodelling existing homes and buildings in Kochi and across Kerala, from new layouts to updated façades.
 summary: Design for reworking existing homes and buildings, from new layouts to updated façades.
 benefits:
   - title: Make more of what you have

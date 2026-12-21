@@ -109,7 +109,7 @@ const faqs = [
   </PageIntro>
 
   <section class="container-site pb-section grid gap-12 md:grid-cols-12">
-    <p class="md:col-span-5 lede">
+    <p class="md:col-span-5 lede" data-reveal>
       Building in Kochi is not the same as building anywhere else in Kerala. Water, ground, coastal rules
       and a patchwork of local bodies all shape what a house can be.
     </p>
@@ -137,7 +137,7 @@ const faqs = [
       <p class="eyebrow">Local knowledge</p>
       <h2 id="kochi-heading" class="mt-5 text-h2 max-w-[18ch]">What we plan for on a Kochi plot</h2>
       <DimensionRule class="my-12" />
-      <dl class="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <dl class="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="90">
         {considerations.map((c) => (
           <div>
             <dt class="font-serif text-h4 leading-tight">{c.title}</dt>

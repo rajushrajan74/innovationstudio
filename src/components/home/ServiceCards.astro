@@ -10,7 +10,7 @@ const Heading = headingLevel;
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<ul class="cards grid sm:grid-cols-2 lg:grid-cols-3">
+<ul class="cards grid sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="90">
   {services.map((s) => (
     <li>
       <a href={`/services/${s.id}/`} class="card group">

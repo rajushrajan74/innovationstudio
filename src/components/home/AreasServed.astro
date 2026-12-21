@@ -12,7 +12,7 @@ const districts = business.areaServed.filter((a) => a !== 'Kochi' && a !== 'Kera
 
 <section class="container-site py-section" aria-labelledby="areas-heading">
   <div class="grid gap-12 md:grid-cols-12">
-    <div class="md:col-span-5">
+    <div class="md:col-span-5" data-reveal>
       <p class="eyebrow">Where we work</p>
       <h2 id="areas-heading" class="mt-5 text-h2 max-w-[12ch]">Kochi, and across Kerala</h2>
       <p class="mt-6 text-graphite max-w-md">
@@ -25,13 +25,13 @@ const districts = business.areaServed.filter((a) => a !== 'Kochi' && a !== 'Kera
       <h3 class="flex items-center gap-2 font-serif text-h4">
         <Icon name="pin" size={18} class="text-teak-dark" /> Around Kochi
       </h3>
-      <ul class="mt-5 flex flex-wrap gap-2">
+      <ul class="mt-5 flex flex-wrap gap-2" data-reveal-stagger="45">
         {kochiAreas.map((a) => <li class="chip">{a}</li>)}
       </ul>
       <h3 class="mt-10 flex items-center gap-2 font-serif text-h4">
         <Icon name="pin" size={18} class="text-teak-dark" /> Across Kerala
       </h3>
-      <ul class="mt-5 flex flex-wrap gap-2">
+      <ul class="mt-5 flex flex-wrap gap-2" data-reveal-stagger="45">
         {districts.map((a) => <li class="chip">{a}</li>)}
         <li class="chip">Other districts on request</li>
       </ul>

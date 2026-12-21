@@ -33,7 +33,7 @@ const points = [
 
 <section class="on-dark bg-ink text-plaster" aria-labelledby="why-heading">
   <div class="container-site py-section">
-    <div class="grid gap-10 md:grid-cols-12 items-end">
+    <div class="grid gap-10 md:grid-cols-12 items-end" data-reveal>
       <div class="md:col-span-6">
         <p class="eyebrow">Why the studio</p>
         <h2 id="why-heading" class="mt-5 text-h2 font-light max-w-[14ch]">Built around how Kerala families build</h2>
@@ -42,7 +42,7 @@ const points = [
         A house in Kerala has to meet monsoon rain and strong sun, and still stay open to the garden around it.
       </blockquote>
     </div>
-    <ul class="mt-16 md:mt-20 grid gap-px bg-plaster/12 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-16 md:mt-20 grid gap-px bg-plaster/12 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="100">
       {points.map((p) => (
         <li class="bg-ink p-8 md:p-10">
           <span class="text-gold"><Icon name="check" size={22} /></span>

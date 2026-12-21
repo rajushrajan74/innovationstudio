@@ -6,9 +6,11 @@
 export const business = {
   name: 'Innovations Architectural Studio',
   shortName: 'Innovations',
-  tagline: 'Architecture, building planning and interiors',
+  tagline: 'Architecture, permits, estimates and interiors',
   description:
-    'An architectural design and planning studio in Kerala, offering house design, building plans, permit drawing assistance, estimates, 3D visualisation and interior design across Kerala.',
+    'An architectural design and planning studio serving Kochi and across Kerala: house design, building plans, K-SMART permit drawing assistance, bank loan estimates, 3D visualisation and interior design.',
+  /** The main market the site is written for. Used in titles, headings and structured data. */
+  primaryArea: 'Kochi',
 
   phone: {
     display: '+91 7736273953',
@@ -45,7 +47,15 @@ export const business = {
     youtube: '' as string,
   },
 
-  areaServed: ['Kerala', 'Kochi', 'Ernakulam', 'Alappuzha'],
+  /** Places the studio works in. The first entries matter most for search; keep Kochi first. */
+  areaServed: ['Kochi', 'Ernakulam', 'Alappuzha', 'Kerala'],
+
+  /**
+   * Opening hours for structured data and the contact page, e.g.
+   * [{ days: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '09:30', closes: '18:30' }].
+   * Leave empty until confirmed.
+   */
+  openingHours: [] as { days: string[]; opens: string; closes: string }[],
 } as const;
 
 export const telHref = `tel:${business.phone.e164}`;

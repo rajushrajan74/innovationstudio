@@ -4,12 +4,20 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/common/PageIntro.astro';
 import { business } from '@/data/business';
+import { marketing, hasAnyAnalytics } from '@/data/marketing';
+
+const providers = [
+  marketing.ga4Id && 'Google Analytics',
+  marketing.googleAdsId && 'Google Ads',
+  marketing.metaPixelId && 'Meta (Facebook and Instagram)',
+  marketing.cloudflareBeaconToken && 'Cloudflare Web Analytics',
+].filter(Boolean) as string[];
 
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Privacy policy', href: '/privacy-policy/' },
 ];
-const updated = '6 December 2026';
+const updated = '21 December 2026';
 ---
 
 <BaseLayout
@@ -21,15 +29,43 @@ const updated = '6 December 2026';
   <section class="container-site pb-section">
     <div class="prose-studio text-graphite policy">
       <h2>What this website collects</h2>
-      <p>
-        This website does not use a contact form, user accounts, advertising trackers or analytics
-        cookies. You can browse it without giving us any personal information.
-      </p>
+      {hasAnyAnalytics ? (
+        <p>
+          This website has no user accounts, and the enquiry form does not send anything to us: it opens
+          WhatsApp with your message ready for you to send. You can browse without giving us any personal
+          information.
+        </p>
+      ) : (
+        <p>
+          This website does not use user accounts, advertising trackers or analytics cookies. The enquiry
+          form does not send anything to us: it opens WhatsApp with your message ready for you to send.
+          You can browse without giving us any personal information.
+        </p>
+      )}
       <p>
         Like most websites, our hosting provider may keep standard technical logs, such as IP address,
         browser type and the pages requested, to keep the site secure and working. We do not use these
         logs to identify visitors.
       </p>
+
+      {hasAnyAnalytics && (
+        <>
+          <h2>Analytics and advertising</h2>
+          <p>
+            We use {providers.join(', ')} to understand how visitors find and use this website and to
+            measure our advertising. These services may set cookies or similar technologies and collect
+            information such as the pages you visit, the device and browser you use, your approximate
+            location and the ad or search that brought you here. When you tap to call, open WhatsApp,
+            email us or use the enquiry form, we record that the action happened, not what you write.
+          </p>
+          <p>
+            These providers process the information under their own privacy policies. You can limit this
+            through your browser's cookie and tracking settings, the
+            <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google ad settings</a>
+            page and the ad preferences in your Facebook or Instagram account.
+          </p>
+        </>
+      )}
 
       <h2>When you contact us</h2>
       <p>
@@ -55,7 +91,7 @@ const updated = '6 December 2026';
       </p>
 
       <h2>Changes to this policy</h2>
-      <p>If we add new features to the website, such as an enquiry form, we will update this page.</p>
+      <p>If we add new features or services to the website, we will update this page.</p>
     </div>
   </section>
 </BaseLayout>

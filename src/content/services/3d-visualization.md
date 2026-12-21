@@ -2,8 +2,9 @@
 title: 3D architectural visualisation
 shortTitle: 3D visualisation
 order: 4
-seoTitle: 3D Elevation and Architectural Visualisation in Kerala
-description: 3D exterior and interior views that show how your house or building will look before construction, for design decisions, family discussions and approvals.
+icon: cube
+seoTitle: 3D Elevation Design and Visualisation in Kochi, Kerala
+description: 3D exterior elevations and interior views that show how your house will look before construction. For homeowners in Kochi and across Kerala.
 summary: Realistic exterior and interior views that show your building before anything is built.
 benefits:
   - title: See it before you build it

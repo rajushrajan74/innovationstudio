@@ -25,6 +25,10 @@ A static website built with Astro 7, TypeScript and Tailwind CSS 4, deployed to 
 | Team / founder details (hidden while empty) | `src/data/team.ts`                 |
 | Service pages (text, FAQs, benefits)        | `src/content/services/*.md`        |
 | Projects                                    | `src/content/projects/*.md`        |
+| Guides (articles)                           | `src/content/guides/*.md`          |
+| Analytics, ads, Search Console IDs          | `src/data/marketing.ts`            |
+| Kochi landing page                          | `src/pages/house-design-kochi.astro` |
+| Marketing plan                              | `docs/DIGITAL-MARKETING-PLAN.md`   |
 | Project images                              | `src/assets/projects/`             |
 | Content schema (allowed fields)             | `src/content.config.ts`            |
 | Colours, fonts, type scale                  | `src/styles/global.css`            |
@@ -63,5 +67,6 @@ static sites; moving later only changes the hosting settings, not the site code.
 - **Fonts:** Cormorant Garamond (headings) and Manrope (body), self-hosted from Fontsource packages (SIL Open Font Licence).
 - **Images:** Astro's image pipeline creates AVIF and WebP in several widths with explicit dimensions.
   The hero image loads eagerly with high fetch priority; the rest lazy-load.
-- **No contact form yet.** Phone, WhatsApp and email come first. A form needs a backend (Cloudflare Pages
-  Functions with Turnstile, rate limiting and an email service) and is kept as a separate, optional phase.
+- **Enquiry form opens WhatsApp.** It pre-fills a message and stores nothing, so no backend is needed.
+  A server-side form (Cloudflare Pages Functions with Turnstile and an email service) remains optional.
+- **Analytics are opt-in by config.** Nothing third-party loads until an ID is set in `src/data/marketing.ts`.

@@ -3,9 +3,14 @@ import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
-import ServicesList from '@/components/home/ServicesList.astro';
-import Philosophy from '@/components/home/Philosophy.astro';
+import ServiceCards from '@/components/home/ServiceCards.astro';
+import WhyUs from '@/components/home/WhyUs.astro';
 import Process from '@/components/home/Process.astro';
+import AreasServed from '@/components/home/AreasServed.astro';
+import GuidesTeaser from '@/components/home/GuidesTeaser.astro';
+import FaqList from '@/components/common/FaqList.astro';
+import { faqSchema } from '@/utils/schema';
+import { business } from '@/data/business';
 import ContactBand from '@/components/common/ContactBand.astro';
 import PlanDrawing from '@/components/home/PlanDrawing.astro';
 import { getProjects, presentationLabels } from '@/utils/projects';
@@ -19,11 +24,35 @@ const featured = projects.filter((p) => p.data.featured && p !== heroProject && 
 const og = heroProject
   ? await getImage({ src: heroProject.data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
   : undefined;
+
+const faqs = [
+  {
+    q: 'What services does Innovations Architectural Studio offer in Kochi?',
+    a: 'House and commercial building design and planning, drawings for K-SMART building permit applications, building estimates for home loans, 3D elevations and visualisations, interior design and renovation. Each can be taken on its own or combined.',
+  },
+  {
+    q: 'Do you design traditional Kerala style houses?',
+    a: 'Yes. We design traditional Kerala homes with sloped tiled roofs, verandahs and courtyards, contemporary homes, and houses that blend the two.',
+  },
+  {
+    q: 'Can you help with the building permit and the bank loan estimate?',
+    a: 'Yes. We prepare the permit drawings and an itemised building estimate from the same design. Permit decisions are made only by the local body, and loans only by your bank, so no one can guarantee approval, but consistent drawings and documents make the process smoother.',
+  },
+  {
+    q: 'Which areas do you cover?',
+    a: 'Kochi and the surrounding areas of Ernakulam district, Alappuzha and other parts of Kerala. Get in touch with your plot location.',
+  },
+  {
+    q: 'How do I get started?',
+    a: 'Call or WhatsApp the studio with your plot location, what you want to build and a rough budget. Land documents, a sketch of the plot and photographs are helpful but not essential for a first conversation.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Innovations Architectural Studio | Architects in Kerala"
-  description="Architectural design, building plans, K-SMART permit drawing assistance, estimates for bank loans, 3D visualisation and interior design from a studio in Kerala."
+  title="Innovations Architectural Studio | House Design, Permits & Interiors in Kochi"
+  description={`House design and building plans in Kochi, plus K-SMART permit drawings, bank loan estimates, 3D elevations and interiors. Call or WhatsApp ${business.phone.display}.`}
+  schema={[faqSchema(faqs)]}
   overlayHeader={Boolean(heroProject)}
   ogImage={og?.src}
   ogImageAlt={heroProject?.data.coverAlt}
@@ -37,12 +66,13 @@ const og = heroProject
   <section class="container-site py-section" aria-labelledby="intro-heading">
     <div class="grid gap-12 md:grid-cols-12 items-center">
       <div class="md:col-span-5">
-        <h2 id="intro-heading" class="text-h2 max-w-[12ch]">A design studio in Kerala</h2>
+        <p class="eyebrow">The studio</p>
+        <h2 id="intro-heading" class="mt-5 text-h2 max-w-[13ch]">An architectural studio for Kochi and Kerala</h2>
         <div class="mt-8 prose-studio text-graphite">
           <p>
             Innovations Architectural Studio designs homes and commercial buildings, and the interiors
-            within them. We work with families planning their first house, owners reworking an older
-            building, and businesses that need a space that works hard.
+            within them. We work with families in Kochi and across Kerala planning their first house,
+            owners reworking an older building, and businesses that need a space that works hard.
           </p>
           <p>
             Each project starts with the people who will use it, then the site, the climate and the budget.
@@ -78,9 +108,25 @@ const og = heroProject
     </div>
   </section>
 
+  <section class="container-site pb-section" aria-labelledby="services-heading">
+    <div class="grid gap-8 md:grid-cols-12 items-end mb-14">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-heading" class="mt-5 text-h2 max-w-[16ch]">Everything your building needs, from one studio</h2>
+      </div>
+      <p class="md:col-span-4 md:col-start-9 text-graphite">
+        From the first sketch to permit drawings and the estimate for your bank loan. Take one service or
+        combine them. <a href="/services/" class="underline underline-offset-4 decoration-brass">All services</a>
+      </p>
+    </div>
+    <ServiceCards />
+  </section>
+
   <FeaturedProjects projects={featured} />
-  <ServicesList />
-  <Philosophy />
+  <WhyUs />
   <Process />
+  <AreasServed />
+  <GuidesTeaser />
+  <FaqList faqs={faqs} heading="Questions we often hear" id="home-faq" />
   <ContactBand />
 </BaseLayout>

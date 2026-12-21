@@ -8,13 +8,17 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 const year = new Date().getFullYear();
 ---
 
-<footer class="on-dark bg-laterite text-plaster">
+<footer class="on-dark bg-laterite text-plaster border-t border-gold/20">
   <div class="container-site pt-20 pb-10">
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-4">
         <Wordmark />
         <p class="mt-6 max-w-xs text-plaster/80 text-[0.95rem]">
-          Architectural design, building planning and interiors from a studio in {locationLine}.
+          House design, building plans, K-SMART permit drawings, bank loan estimates, 3D visualisation
+          and interiors for homes and commercial buildings in Kochi and across Kerala.
+        </p>
+        <p class="mt-4 max-w-xs text-plaster/60 text-sm">
+          Serving {business.areaServed.filter((a) => a !== 'Kerala').join(', ')} and other parts of Kerala.
         </p>
       </div>
 
@@ -30,15 +34,16 @@ const year = new Date().getFullYear();
         <h2 class="footer-heading">Services</h2>
         <ul class="footer-list">
           {services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.shortTitle}</a></li>)}
+          <li><a href="/house-design-kochi/">House design in Kochi</a></li>
         </ul>
       </nav>
 
       <div class="md:col-span-3">
         <h2 class="footer-heading">Contact</h2>
         <ul class="footer-list">
-          <li><a href={telHref}>{business.phone.display}</a></li>
-          <li><a href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href={mailHref} class="break-all">{business.email}</a></li>
+          <li><a href={telHref} data-cta="footer">{business.phone.display}</a></li>
+          <li><a href={whatsappHref} target="_blank" rel="noopener" data-cta="footer">WhatsApp</a></li>
+          <li><a href={mailHref} class="break-all" data-cta="footer">{business.email}</a></li>
           <li class="text-plaster/80">{locationLine}</li>
         </ul>
         {socialLinks.length > 0 && (

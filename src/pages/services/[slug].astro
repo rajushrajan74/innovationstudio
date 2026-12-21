@@ -3,9 +3,12 @@ import { getCollection, getEntries, render } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/common/PageIntro.astro';
-import ContactBand from '@/components/common/ContactBand.astro';
 import DimensionRule from '@/components/common/DimensionRule.astro';
-import { breadcrumbSchema, serviceSchema } from '@/utils/schema';
+import FaqList from '@/components/common/FaqList.astro';
+import EnquiryForm from '@/components/common/EnquiryForm.astro';
+import Icon from '@/components/common/Icon.astro';
+import { business, telHref, buildWhatsappHref } from '@/data/business';
+import { breadcrumbSchema, serviceSchema, faqSchema } from '@/utils/schema';
 import { midSentence } from '@/utils/text';
 
 export async function getStaticPaths() {
@@ -25,18 +28,9 @@ const crumbs = [
 ];
 const site = Astro.site;
 
-const faqSchema =
-  data.faqs.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: data.faqs.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      }
-    : undefined;
+const waHref = buildWhatsappHref(
+  `Hello Innovations Architectural Studio, I would like to ask about ${midSentence(data.shortTitle)}.`,
+);
 ---
 
 <BaseLayout
@@ -45,10 +39,19 @@ const faqSchema =
   schema={[
     serviceSchema({ name: data.title, description: data.description, path }, site),
     breadcrumbSchema(crumbs, site),
-    faqSchema,
+    faqSchema(data.faqs),
   ]}
 >
-  <PageIntro title={data.title} intro={data.summary} crumbs={crumbs} />
+  <PageIntro title={data.title} intro={data.summary} crumbs={crumbs} eyebrow={`${business.primaryArea} · Kerala`}>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href={waHref} target="_blank" rel="noopener" class="btn btn-solid" data-cta="service-top">
+        <Icon name="whatsapp" size={18} /> Ask on WhatsApp
+      </a>
+      <a href={telHref} class="btn btn-line" data-cta="service-top">
+        <Icon name="phone" size={16} /> Call {business.phone.display}
+      </a>
+    </div>
+  </PageIntro>
 
   {data.image && (
     <div class="container-site">
@@ -93,19 +96,7 @@ const faqSchema =
     </div>
   </section>
 
-  {data.faqs.length > 0 && (
-    <section class="container-site py-section grid gap-10 md:grid-cols-12" aria-labelledby="faq-heading">
-      <h2 id="faq-heading" class="md:col-span-4 text-h2">Common questions</h2>
-      <div class="md:col-span-7 md:col-start-6 border-t border-charcoal/15">
-        {data.faqs.map((f) => (
-          <details class="faq border-b border-charcoal/15">
-            <summary class="py-6 pr-10 font-serif text-h4 leading-snug cursor-pointer">{f.q}</summary>
-            <p class="pb-6 text-graphite max-w-prose">{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  )}
+  <FaqList faqs={data.faqs} />
 
   {data.notice && (
     <div class="container-site pb-12">
@@ -129,24 +120,18 @@ const faqSchema =
     </nav>
   )}
 
-  <ContactBand heading={`Talk to us about ${midSentence(data.shortTitle)}.`} />
+  <section class="on-dark bg-ink text-plaster" aria-labelledby="service-enquiry">
+    <div class="container-site py-section grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow">Enquire</p>
+        <h2 id="service-enquiry" class="mt-5 text-h2 font-light max-w-[14ch]">Talk to us about {midSentence(data.shortTitle)}.</h2>
+        <p class="mt-6 text-plaster/80 max-w-md">
+          Tell us where the plot or building is and what you have in mind. We reply on WhatsApp or by phone.
+        </p>
+      </div>
+      <div class="md:col-span-7">
+        <EnquiryForm where={`service-${service.id}`} tone="dark" service={data.shortTitle} />
+      </div>
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  .faq summary {
-    position: relative;
-    list-style: none;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: '+';
-    position: absolute;
-    right: 0.25rem;
-    top: 1.35rem;
-    font-family: var(--font-sans);
-    font-size: 1.4rem;
-    color: var(--color-teak);
-    transition: transform 0.2s;
-  }
-  .faq[open] summary::after { transform: rotate(45deg); }
-</style>

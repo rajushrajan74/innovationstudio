@@ -3,6 +3,8 @@ import '@/styles/global.css';
 import Header from '@/components/common/Header.astro';
 import Footer from '@/components/common/Footer.astro';
 import FloatingContact from '@/components/common/FloatingContact.astro';
+import Analytics from '@/components/common/Analytics.astro';
+import { marketing } from '@/data/marketing';
 import { business } from '@/data/business';
 import { organizationSchema, websiteSchema } from '@/utils/schema';
 
@@ -50,8 +52,12 @@ const jsonLd = [organizationSchema(site), websiteSchema(site), ...schema].filter
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    {marketing.googleSiteVerification && <meta name="google-site-verification" content={marketing.googleSiteVerification} />}
+    {marketing.bingSiteVerification && <meta name="msvalidate.01" content={marketing.bingSiteVerification} />}
+    <meta name="geo.region" content="IN-KL" />
+    <meta name="geo.placename" content={`${business.primaryArea}, Kerala`} />
+    <meta name="theme-color" content="#20211f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {site && <link rel="sitemap" href="/sitemap-index.xml" />}
 
@@ -75,8 +81,12 @@ const jsonLd = [organizationSchema(site), websiteSchema(site), ...schema].filter
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     {ogImageUrl && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
     {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+    <Analytics />
   </head>
   <body class="min-h-dvh flex flex-col">
     <a class="skip-link" href="#main">Skip to content</a>

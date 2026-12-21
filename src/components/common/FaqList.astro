@@ -1,0 +1,46 @@
+---
+import type { Faq } from '@/utils/schema';
+
+interface Props {
+  faqs: Faq[];
+  heading?: string;
+  id?: string;
+}
+const { faqs, heading = 'Common questions', id = 'faq-heading' } = Astro.props;
+---
+
+{faqs.length > 0 && (
+  <section class="container-site py-section grid gap-10 md:grid-cols-12" aria-labelledby={id}>
+    <div class="md:col-span-4">
+      <h2 id={id} class="text-h2">{heading}</h2>
+      <slot />
+    </div>
+    <div class="md:col-span-7 md:col-start-6 border-t border-charcoal/15">
+      {faqs.map((f) => (
+        <details class="faq border-b border-charcoal/15">
+          <summary class="py-6 pr-10 font-serif text-h4 leading-snug cursor-pointer">{f.q}</summary>
+          <p class="pb-6 text-graphite max-w-prose">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .faq summary {
+    position: relative;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+';
+    position: absolute;
+    right: 0.25rem;
+    top: 1.35rem;
+    font-family: var(--font-sans);
+    font-size: 1.4rem;
+    color: var(--color-teak);
+    transition: transform 0.2s;
+  }
+  .faq[open] summary::after { transform: rotate(45deg); }
+</style>

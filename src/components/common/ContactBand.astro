@@ -1,6 +1,8 @@
 ---
-import { business, telHref, whatsappHref, locationLine } from '@/data/business';
+import { business, telHref, mailHref, whatsappHref } from '@/data/business';
 import DimensionRule from './DimensionRule.astro';
+import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   heading?: string;
@@ -10,31 +12,61 @@ const {
   heading = 'Every good building begins with a conversation.',
   text = 'Tell us about your plot, your plans and your budget. We will talk through what you need and how the studio can help.',
 } = Astro.props;
+const where = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
 ---
 
-<section class="on-dark bg-charcoal text-plaster" aria-labelledby="contact-band-heading">
+<section class="on-dark bg-ink text-plaster" aria-labelledby="contact-band-heading">
   <div class="container-site py-section">
     <DimensionRule tone="dark" class="mb-14" />
-    <div class="grid gap-12 md:grid-cols-12">
-      <div class="md:col-span-7">
-        <h2 id="contact-band-heading" class="text-h1 font-light max-w-[14ch]">{heading}</h2>
-        <p class="mt-6 max-w-lg text-plaster/80">{text}</p>
-        <div class="mt-10 flex flex-wrap gap-4">
-          <a href={whatsappHref} class="btn btn-solid" target="_blank" rel="noopener">Message on WhatsApp</a>
-          <a href={telHref} class="btn btn-line">Call now</a>
-          <a href="/contact/" class="btn btn-line">Start a project</a>
-        </div>
+    <div class="grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow">Start a project</p>
+        <h2 id="contact-band-heading" class="mt-5 text-h2 font-light max-w-[14ch]">{heading}</h2>
+        <p class="mt-6 max-w-md text-plaster/80">{text}</p>
+        <ul class="mt-10 grid gap-5">
+          <li>
+            <a href={telHref} class="contact-line" data-cta={`${where}-band`}>
+              <span class="contact-icon"><Icon name="phone" size={18} /></span>
+              <span><span class="block text-sm text-plaster/60">Call</span>{business.phone.display}</span>
+            </a>
+          </li>
+          <li>
+            <a href={whatsappHref} target="_blank" rel="noopener" class="contact-line" data-cta={`${where}-band`}>
+              <span class="contact-icon"><Icon name="whatsapp" size={18} /></span>
+              <span><span class="block text-sm text-plaster/60">WhatsApp</span>{business.phone.display}</span>
+            </a>
+          </li>
+          <li>
+            <a href={mailHref} class="contact-line" data-cta={`${where}-band`}>
+              <span class="contact-icon"><Icon name="mail" size={18} /></span>
+              <span class="break-all"><span class="block text-sm text-plaster/60">Email</span>{business.email}</span>
+            </a>
+          </li>
+        </ul>
       </div>
-      <dl class="md:col-span-4 md:col-start-9 self-end grid gap-6">
-        <div>
-          <dt class="font-serif italic text-lg text-brass">Call</dt>
-          <dd class="mt-1 text-xl"><a href={telHref} class="hover:underline underline-offset-4">{business.phone.display}</a></dd>
-        </div>
-        <div>
-          <dt class="font-serif italic text-lg text-brass">Studio</dt>
-          <dd class="mt-1 text-xl">{locationLine}</dd>
-        </div>
-      </dl>
+      <div class="lg:col-span-6 lg:col-start-7 lg:pt-2">
+        <EnquiryForm where={`${where}-band`} tone="dark" />
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .contact-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+  .contact-line:hover { color: var(--color-gold); }
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(201 169 110 / 0.5);
+    color: var(--color-gold);
+    flex-shrink: 0;
+  }
+</style>

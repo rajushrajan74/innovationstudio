@@ -1,0 +1,50 @@
+---
+import { business } from '@/data/business';
+import Icon from '../common/Icon.astro';
+
+const kochiAreas = [
+  'Edappally', 'Kakkanad', 'Vyttila', 'Palarivattom', 'Kaloor', 'Kadavanthra',
+  'Thrippunithura', 'Maradu', 'Kalamassery', 'Aluva', 'Fort Kochi', 'Vypin',
+  'Kumbalangi', 'Aroor', 'Cherthala',
+];
+const districts = business.areaServed.filter((a) => a !== 'Kochi' && a !== 'Kerala');
+---
+
+<section class="container-site py-section" aria-labelledby="areas-heading">
+  <div class="grid gap-12 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="eyebrow">Where we work</p>
+      <h2 id="areas-heading" class="mt-5 text-h2 max-w-[12ch]">Kochi, and across Kerala</h2>
+      <p class="mt-6 text-graphite max-w-md">
+        We work in and around Kochi, where every plot is shaped by its local body, the coastal and
+        backwater rules and the ground conditions. We also take on projects in {`${districts.join(', ')} `}and other parts of Kerala.
+      </p>
+      <a href="/house-design-kochi/" class="mt-8 text-link">House design in Kochi</a>
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      <h3 class="flex items-center gap-2 font-serif text-h4">
+        <Icon name="pin" size={18} class="text-teak-dark" /> Around Kochi
+      </h3>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {kochiAreas.map((a) => <li class="chip">{a}</li>)}
+      </ul>
+      <h3 class="mt-10 flex items-center gap-2 font-serif text-h4">
+        <Icon name="pin" size={18} class="text-teak-dark" /> Across Kerala
+      </h3>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {districts.map((a) => <li class="chip">{a}</li>)}
+        <li class="chip">Other districts on request</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chip {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgb(32 33 31 / 0.18);
+    font-size: 0.9rem;
+    color: var(--color-graphite);
+    background: var(--color-white);
+  }
+</style>

@@ -2,7 +2,9 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/common/PageIntro.astro';
 import DimensionRule from '@/components/common/DimensionRule.astro';
-import { business, telHref, mailHref, whatsappHref, locationLine } from '@/data/business';
+import EnquiryForm from '@/components/common/EnquiryForm.astro';
+import Icon from '@/components/common/Icon.astro';
+import { business, telHref, mailHref, whatsappHref } from '@/data/business';
 import { breadcrumbSchema } from '@/utils/schema';
 
 const crumbs = [
@@ -13,19 +15,12 @@ const subject = encodeURIComponent('Project enquiry');
 const body = encodeURIComponent(
   'Name:\nPhone:\nProject location:\nService required:\nAbout the project:\n',
 );
-const services = [
-  'Building Design & Planning',
-  'K-SMART Permit Assistance',
-  'Bank Loan Building Estimate',
-  '3D Visualization',
-  'Interior Design',
-  'Renovation',
-];
+
 ---
 
 <BaseLayout
-  title="Contact | Start a Project in Kerala"
-  description={`Call, WhatsApp or email Innovations Architectural Studio in ${locationLine} to discuss house design, building plans, permits, estimates or interiors.`}
+  title="Contact the Studio | Call or WhatsApp, Kochi"
+  description={`Call or WhatsApp ${business.phone.display} to discuss house design, building plans, K-SMART permit drawings, loan estimates or interiors in Kochi and across Kerala.`}
   schema={[breadcrumbSchema(crumbs, Astro.site)]}
 >
   <PageIntro
@@ -42,15 +37,15 @@ const services = [
           <div>
             <h2 class="font-serif italic text-xl text-teak-dark">Call directly</h2>
             <a href={telHref} class="mt-2 block text-h3 font-serif hover:text-teak-dark">{business.phone.display}</a>
-            <a href={telHref} class="mt-5 btn btn-solid">Call now</a>
+            <a href={telHref} class="mt-5 btn btn-solid" data-cta="contact"><Icon name="phone" size={16} /> Call now</a>
           </div>
           <div>
             <h2 class="font-serif italic text-xl text-teak-dark">WhatsApp</h2>
             <a href={whatsappHref} target="_blank" rel="noopener" class="mt-2 block text-h3 font-serif hover:text-teak-dark">
               {business.phone.display}
             </a>
-            <a href={whatsappHref} target="_blank" rel="noopener" class="mt-5 btn btn-line">
-              Open WhatsApp chat
+            <a href={whatsappHref} target="_blank" rel="noopener" class="mt-5 btn btn-line" data-cta="contact">
+              <Icon name="whatsapp" size={18} /> Open WhatsApp chat
             </a>
           </div>
         </div>
@@ -61,56 +56,7 @@ const services = [
             Write a short note below and send it straight to our WhatsApp. Nothing is stored on this website.
           </p>
 
-          <form
-            id="wa-direct-form"
-            class="mt-6 grid gap-5"
-            data-wa-number={business.whatsapp.number}
-          >
-            <div class="grid gap-5 sm:grid-cols-2">
-              <label class="grid gap-2 text-sm">
-                <span class="font-medium text-charcoal">Your name</span>
-                <input
-                  type="text"
-                  name="name"
-                  autocomplete="name"
-                  placeholder="e.g. Arun Kumar"
-                  class="wa-input"
-                />
-              </label>
-              <label class="grid gap-2 text-sm">
-                <span class="font-medium text-charcoal">Plot / project location</span>
-                <input
-                  type="text"
-                  name="location"
-                  placeholder="e.g. Kochi, Kerala"
-                  class="wa-input"
-                />
-              </label>
-            </div>
-
-            <label class="grid gap-2 text-sm">
-              <span class="font-medium text-charcoal">Service interested in</span>
-              <select name="service" class="wa-input">
-                <option value="">Select a service (optional)</option>
-                {services.map((service) => <option value={service}>{service}</option>)}
-              </select>
-            </label>
-
-            <label class="grid gap-2 text-sm">
-              <span class="font-medium text-charcoal">Message</span>
-              <textarea
-                name="message"
-                rows="4"
-                placeholder="Tell us briefly about your plot, home, commercial project or timeline..."
-                class="wa-input"
-              ></textarea>
-            </label>
-
-            <div class="flex flex-wrap items-center gap-4 pt-1">
-              <button type="submit" class="btn btn-solid">Send via WhatsApp</button>
-              <a href={telHref} class="btn btn-line">Or call {business.phone.display}</a>
-            </div>
-          </form>
+          <div class="mt-6"><EnquiryForm where="contact" /></div>
         </div>
 
         <ul class="border-t border-charcoal/15 pt-10 grid gap-10 sm:grid-cols-2">
@@ -121,8 +67,13 @@ const services = [
             </a>
           </li>
           <li>
-            <h2 class="font-serif italic text-xl text-teak-dark">Studio</h2>
-            <p class="mt-2 text-h4 font-serif">{locationLine}</p>
+            <h2 class="font-serif italic text-xl text-teak-dark">Where we work</h2>
+            <p class="mt-2 text-h4 font-serif">Kochi and across Kerala</p>
+            {business.openingHours.length > 0 && (
+              <ul class="mt-3 text-sm text-graphite">
+                {business.openingHours.map((h) => <li>{h.days.join(', ')}: {h.opens}–{h.closes}</li>)}
+              </ul>
+            )}
             {business.mapsUrl && (
               <a href={business.mapsUrl} target="_blank" rel="noopener" class="mt-3 text-link">Get directions</a>
             )}
@@ -143,48 +94,3 @@ const services = [
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .wa-input {
-    width: 100%;
-    padding: 0.75rem 0.9rem;
-    background: var(--color-white);
-    border: 1px solid rgb(32 33 31 / 0.22);
-    color: var(--color-charcoal);
-    font-size: 0.95rem;
-    transition: border-color 0.2s;
-  }
-  .wa-input:focus {
-    outline: none;
-    border-color: var(--color-teak-dark);
-  }
-</style>
-
-<script>
-  const form = document.getElementById('wa-direct-form') as HTMLFormElement | null;
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const number = form.dataset.waNumber ?? '';
-      const data = new FormData(form);
-      const name = String(data.get('name') ?? '').trim();
-      const location = String(data.get('location') ?? '').trim();
-      const service = String(data.get('service') ?? '').trim();
-      const message = String(data.get('message') ?? '').trim();
-
-      const lines = ['Hello Innovations Architectural Studio,'];
-      if (name) lines.push(`Name: ${name}`);
-      if (location) lines.push(`Location: ${location}`);
-      if (service) lines.push(`Service: ${service}`);
-      if (message) {
-        lines.push(`Message: ${message}`);
-      } else {
-        lines.push('I would like to discuss a building design or architectural project.');
-      }
-
-      const url = `https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}`;
-      const opened = window.open(url, '_blank', 'noopener');
-      if (!opened) window.location.href = url;
-    });
-  }
-</script>

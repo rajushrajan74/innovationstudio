@@ -57,6 +57,7 @@ const services = defineCollection({
       summary: z.string(),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      icon: z.enum(['plan', 'permit', 'estimate', 'cube', 'interior', 'renovate']).default('plan'),
       benefits: z.array(z.object({ title: z.string(), text: z.string() })).min(2),
       includes: z.array(z.string()).min(3),
       faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
@@ -65,4 +66,24 @@ const services = defineCollection({
     }),
 });
 
-export const collections = { projects, services };
+/**
+ * Guides: helpful articles for people planning a building in Kerala.
+ * Keep them factual. No fees, rates, cost-per-sq-ft or timelines unless confirmed.
+ */
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string(),
+    description: z.string().max(170),
+    summary: z.string(),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    related: z.array(reference('services')).default([]),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, services, guides };

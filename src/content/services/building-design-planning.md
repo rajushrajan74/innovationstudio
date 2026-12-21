@@ -2,8 +2,9 @@
 title: Architectural design and building planning
 shortTitle: Building design and planning
 order: 1
-seoTitle: House Design and Building Planning in Kerala
-description: Architectural design and building plans for homes and commercial buildings across Kerala, planned around your site, budget and way of living.
+icon: plan
+seoTitle: Architectural Design and Building Planning in Kerala
+description: House design and building plans for homes and commercial buildings in Kochi and across Kerala, planned around your plot, budget and way of living.
 summary: Plans for homes and commercial buildings that start with your site, your budget and the way you live.
 benefits:
   - title: A plan that fits the plot

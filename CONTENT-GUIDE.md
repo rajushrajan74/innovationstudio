@@ -68,3 +68,56 @@ least one entry. Only use details the person has supplied or approved.
 
 Put the approved logo SVG in `src/assets/` and update `src/components/common/Wordmark.astro`.
 Replace `public/og-default.png` (1200 × 630) with an approved image for social sharing.
+
+## Adding a guide (article)
+
+Guides are the site's blog. They bring in people searching for answers ("K-SMART permit process",
+"building estimate for home loan") and lead them to a service.
+
+1. Create `src/content/guides/<guide-slug>.md`. The file name becomes the address: `/guides/<guide-slug>/`.
+2. Copy this template:
+
+```md
+---
+title: How to plan a house on a small plot in Kochi
+seoTitle: Small Plot House Design in Kochi, Practical Planning Tips   # what shows in Google, about 60 characters
+description: 'One or two sentences for Google results, under 170 characters.'
+summary: One sentence shown under the title and on the guides list.
+published: 2027-01-15
+# updated: 2027-03-01     # add when you revise it
+featured: false           # true pins it to the top of the list and the homepage
+related:                  # service pages to link (file names in src/content/services)
+  - building-design-planning
+faqs:                     # optional, shown at the end and given to Google as FAQ data
+  - q: A question people ask?
+    a: A short, accurate answer.
+---
+
+The article in Markdown. Use ## for section headings, - for lists, **bold** for key terms.
+Link to services like [house design](/services/building-design-planning/).
+```
+
+Rules: write for homeowners, answer one question well, and stay factual. Do not state fees, rates,
+cost per sq ft or timelines unless confirmed. Do not promise permit or loan approval. If a value in the
+top section contains a colon followed by a space, wrap the whole value in single quotes.
+
+## Analytics, ads and Search Console
+
+All IDs live in `src/data/marketing.ts`. While a value is empty nothing loads. Once filled:
+
+- `ga4Id`: Google Analytics. Calls, WhatsApp taps, email taps and enquiry forms are sent as `contact` and `generate_lead` events.
+- `googleAdsId` and `googleAdsConversions`: Google Ads conversion tracking for the same actions.
+- `metaPixelId`: Meta Pixel (`Contact` and `Lead` events).
+- `cloudflareBeaconToken`: cookie-free Cloudflare Web Analytics.
+- `googleSiteVerification` and `bingSiteVerification`: Search Console and Bing verification meta tags.
+
+The privacy policy switches to describing analytics automatically when any of these is set.
+The Content Security Policy in `public/_headers` already allows these providers.
+
+## Local pages
+
+`/house-design-kochi/` is the landing page for Kochi searches. Only add a page for another town if you
+can write genuinely local content for it (local bodies, ground conditions, projects there). Copies
+with the town name swapped can harm search rankings.
+
+See `docs/DIGITAL-MARKETING-PLAN.md` for the marketing plan.

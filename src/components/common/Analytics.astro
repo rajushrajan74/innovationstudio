@@ -1,0 +1,82 @@
+---
+/**
+ * Loads analytics and ad tags only when an ID is set in src/data/marketing.ts.
+ * Contact actions (call, WhatsApp, email, enquiry form) are reported as
+ * conversions: GA4 events, Google Ads conversions and Meta "Contact"/"Lead".
+ */
+import { marketing, hasGoogleTag } from '@/data/marketing';
+
+const { ga4Id, googleAdsId, googleAdsConversions, metaPixelId, cloudflareBeaconToken } = marketing;
+const gtagId = ga4Id || googleAdsId;
+const config = {
+  ga4: ga4Id,
+  ads: googleAdsId,
+  conv: googleAdsConversions,
+  meta: metaPixelId,
+};
+const trackingOn = hasGoogleTag || Boolean(metaPixelId);
+---
+
+{hasGoogleTag && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gtagId}`}></script>
+    <script is:inline define:vars={{ ga4Id, googleAdsId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      if (ga4Id) window.gtag('config', ga4Id);
+      if (googleAdsId) window.gtag('config', googleAdsId);
+    </script>
+  </>
+)}
+
+{metaPixelId && (
+  <script is:inline define:vars={{ metaPixelId }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', metaPixelId);
+    window.fbq('track', 'PageView');
+  </script>
+)}
+
+{trackingOn && (
+  <script is:inline define:vars={{ config }}>
+    (function () {
+      function report(kind, label) {
+        var conv = config.conv[kind];
+        if (window.gtag) {
+          window.gtag('event', kind === 'enquiry' ? 'generate_lead' : 'contact', {
+            method: kind,
+            link_location: label || location.pathname,
+          });
+          if (config.ads && conv) window.gtag('event', 'conversion', { send_to: config.ads + '/' + conv });
+        }
+        if (window.fbq) window.fbq('track', kind === 'enquiry' ? 'Lead' : 'Contact', { method: kind });
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        var where = a.getAttribute('data-cta') || location.pathname;
+        if (href.indexOf('tel:') === 0) report('call', where);
+        else if (href.indexOf('wa.me/') !== -1) report('whatsapp', where);
+        else if (href.indexOf('mailto:') === 0) report('email', where);
+      }, { capture: true });
+      document.addEventListener('enquiry:sent', function (e) {
+        report('enquiry', e.detail && e.detail.where);
+      });
+    })();
+  </script>
+)}
+
+{cloudflareBeaconToken && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: cloudflareBeaconToken })}
+  ></script>
+)}

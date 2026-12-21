@@ -15,7 +15,7 @@ const Heading = headingLevel;
 
 <article class="project-card" data-categories={data.categories.join(' ')}>
   <a href={`/projects/${project.id}/`} class="group block">
-    <div class:list={['overflow-hidden bg-plaster-deep', `aspect-${aspect}`]}>
+    <div class:list={['overflow-hidden bg-plaster-deep', `aspect-${aspect}`]} data-reveal="image">
       <Picture
         src={data.cover}
         alt={data.coverAlt}
@@ -25,7 +25,7 @@ const Heading = headingLevel;
         class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
       />
     </div>
-    <div class="mt-5 flex items-baseline justify-between gap-6">
+    <div class="mt-5 flex items-baseline justify-between gap-6" data-reveal="fade">
       <Heading class="font-serif text-h4 leading-tight group-hover:text-teak-dark">{data.title}</Heading>
       <span class="shrink-0 text-sm text-graphite">{presentationLabels[data.presentation]}</span>
     </div>

@@ -87,6 +87,36 @@ const jsonLd = [organizationSchema(site), websiteSchema(site), ...schema].filter
 
     {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
     <Analytics />
+    <script is:inline>
+      // Scroll reveals. Adds `js` first so hidden states never apply without JavaScript.
+      (function () {
+        var root = document.documentElement;
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.classList.add('js');
+        document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('[data-reveal-stagger]').forEach(function (group) {
+            var step = Number(group.getAttribute('data-reveal-stagger')) || 90;
+            Array.prototype.forEach.call(group.children, function (child, i) {
+              if (!child.hasAttribute('data-reveal')) child.setAttribute('data-reveal', '');
+              child.style.setProperty('--reveal-delay', Math.min(i * step, 600) + 'ms');
+            });
+          });
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+            });
+          }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+          document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+        });
+        // Safety net: never leave content hidden.
+        setTimeout(function () {
+          document.querySelectorAll('[data-reveal]:not(.is-in)').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < innerHeight) el.classList.add('is-in');
+          });
+        }, 2500);
+      })();
+    </script>
   </head>
   <body class="min-h-dvh flex flex-col">
     <a class="skip-link" href="#main">Skip to content</a>

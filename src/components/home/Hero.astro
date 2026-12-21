@@ -124,6 +124,15 @@ const areas = business.areaServed.filter((a) => a !== 'Kerala').join(' · ');
     height: 100%;
     object-fit: cover;
   }
+  /* Slow cinematic settle on the hero image. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo { overflow: hidden; }
+    .hero-photo :global(.hero-img) { animation: settle 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  }
+  @keyframes settle {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
   @media (max-width: 47.99rem) {
     .hero-photo :global(.hero-img) { object-position: 30% center; }
     .hero-shade {

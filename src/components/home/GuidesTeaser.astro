@@ -7,14 +7,14 @@ const guides = (await getGuides()).slice(0, 3);
 {guides.length > 0 && (
   <section class="bg-plaster-deep" aria-labelledby="guides-heading">
     <div class="container-site py-section">
-      <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
         <div>
           <p class="eyebrow">Guides</p>
           <h2 id="guides-heading" class="mt-5 text-h2 max-w-[16ch]">Before you build: useful reading</h2>
         </div>
         <a href="/guides/" class="text-link">All guides</a>
       </div>
-      <ul class="mt-14 grid gap-px bg-charcoal/12 md:grid-cols-3">
+      <ul class="mt-14 grid gap-px bg-charcoal/12 md:grid-cols-3" data-reveal-stagger="120">
         {guides.map((g) => (
           <li class="bg-plaster-deep">
             <a href={`/guides/${g.id}/`} class="group flex h-full flex-col p-8">

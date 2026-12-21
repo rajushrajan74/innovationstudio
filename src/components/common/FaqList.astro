@@ -11,11 +11,11 @@ const { faqs, heading = 'Common questions', id = 'faq-heading' } = Astro.props;
 
 {faqs.length > 0 && (
   <section class="container-site py-section grid gap-10 md:grid-cols-12" aria-labelledby={id}>
-    <div class="md:col-span-4">
+    <div class="md:col-span-4" data-reveal>
       <h2 id={id} class="text-h2">{heading}</h2>
       <slot />
     </div>
-    <div class="md:col-span-7 md:col-start-6 border-t border-charcoal/15">
+    <div class="md:col-span-7 md:col-start-6 border-t border-charcoal/15" data-reveal-stagger="70">
       {faqs.map((f) => (
         <details class="faq border-b border-charcoal/15">
           <summary class="py-6 pr-10 font-serif text-h4 leading-snug cursor-pointer">{f.q}</summary>
